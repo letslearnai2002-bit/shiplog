@@ -1,4 +1,17 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Bash(git push --force:*)",
+      "Bash(rm -rf:*)"
+    ],
+    "allow": [
+      "Bash(python -m pytest:*)",
+      "Bash(ruff check:*)",
+      "Bash(ruff format:*)"
+    ]
+  },
   "hooks": {
     "PostToolUse": [
       {

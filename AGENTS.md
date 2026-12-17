@@ -28,5 +28,6 @@ a small command line (`python -m shiplog`). Python 3.11+.
 - Say what you changed and anything you could not do.
 
 ## Safety
-- Never read, print or edit `.env` files or other secrets.
+- Never read, print or edit `.env` or `.env.local`; they hold secrets. `.env.example` holds no
+  secrets and is fine to edit.
 - Ask before deleting files or changing `shiplog/db.py`.

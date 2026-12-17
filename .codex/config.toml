@@ -1,0 +1,6 @@
+# Codex reads this only when you trust the project.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[sandbox_workspace_write]
+network_access = false
