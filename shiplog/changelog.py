@@ -7,7 +7,7 @@ KIND_ORDER = ["security", "added", "changed", "fixed", "removed"]
 
 
 def newest_first(releases: list[Release]) -> list[Release]:
-    return sorted(releases, key=lambda r: r.version, reverse=True)
+    return sorted(releases, key=lambda r: tuple(int(p) for p in r.version.split(".")), reverse=True)
 
 
 def build(conn: sqlite3.Connection, slug: str) -> Changelog:
