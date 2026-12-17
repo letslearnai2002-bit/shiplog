@@ -11,6 +11,16 @@
         "command": "python3 \"$(git rev-parse --show-toplevel)/agentkit/guards/on_stop.py\" cursor",
         "loop_limit": 2
       }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "python3 \"$(git rev-parse --show-toplevel)/agentkit/guards/guard.py\""
+      }
+    ],
+    "beforeReadFile": [
+      {
+        "command": "python3 \"$(git rev-parse --show-toplevel)/agentkit/guards/guard.py\""
+      }
     ]
   }
 }
