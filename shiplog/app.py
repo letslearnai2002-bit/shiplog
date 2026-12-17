@@ -3,7 +3,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.templating import Jinja2Templates
 
 from . import changelog, repo
@@ -62,6 +62,12 @@ def add_entry(slug: str, version: str, data: EntryIn, conn: sqlite3.Connection =
 @app.get("/api/projects/{slug}/changelog")
 def get_changelog(slug: str, conn: sqlite3.Connection = Conn) -> Changelog:
     return _call(changelog.build, conn, slug)
+
+
+@app.get("/api/projects/{slug}/changelog.md", response_class=PlainTextResponse)
+def get_changelog_markdown(slug: str, conn: sqlite3.Connection = Conn) -> PlainTextResponse:
+    log = _call(changelog.build, conn, slug)
+    return PlainTextResponse(changelog.to_markdown(log), media_type="text/markdown")
 
 
 @app.get("/", response_class=HTMLResponse)

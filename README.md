@@ -26,6 +26,7 @@ The database is `shiplog.db` in the current folder; set `SHIPLOG_DB` to use anot
 | POST | `/api/projects/{slug}/releases` | Add a release (`version`, `released_on`) |
 | POST | `/api/projects/{slug}/releases/{version}/entries` | Add an entry (`kind`, `text`) |
 | GET | `/api/projects/{slug}/changelog` | The project's changelog, newest release first |
+| GET | `/api/projects/{slug}/changelog.md` | The same changelog as Markdown |
 
 Entry kinds: `added`, `changed`, `fixed`, `removed`, `security`.
 
