@@ -47,3 +47,15 @@ def test_releases_are_newest_first(client, project):
         )
     log = client.get(f"/api/projects/{project}/changelog").json()
     assert [r["version"] for r in log["releases"]] == ["1.10.0", "1.9.0", "1.2.0"]
+
+
+def test_search_finds_an_entry(client, project):
+    client.post(
+        f"/api/projects/{project}/releases", json={"version": "1.0.0", "released_on": "2026-01-10"}
+    )
+    client.post(
+        f"/api/projects/{project}/releases/1.0.0/entries",
+        json={"kind": "fixed", "text": "Login works on Safari"},
+    )
+    r = client.get(f"/api/projects/{project}/search", params={"q": "Safari"})
+    assert r.json()[0]["text"] == "Login works on Safari"

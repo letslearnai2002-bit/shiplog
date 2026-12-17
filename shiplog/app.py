@@ -64,6 +64,11 @@ def get_changelog(slug: str, conn: sqlite3.Connection = Conn) -> Changelog:
     return _call(changelog.build, conn, slug)
 
 
+@app.get("/api/projects/{slug}/search")
+def search_entries(slug: str, q: str, conn: sqlite3.Connection = Conn) -> list[Entry]:
+    return _call(repo.search_entries, conn, slug, q)
+
+
 @app.get("/api/projects/{slug}/changelog.md", response_class=PlainTextResponse)
 def get_changelog_markdown(slug: str, conn: sqlite3.Connection = Conn) -> PlainTextResponse:
     log = _call(changelog.build, conn, slug)
