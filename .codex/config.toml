@@ -8,3 +8,7 @@ network_access = false
 [mcp_servers.git]
 command = "uvx"
 args = ["mcp-server-git==2026.12.11", "--repository", "."]
+
+[mcp_servers.shiplog]
+command = ".venv/bin/python"
+args = ["-m", "shiplog.mcp_server"]

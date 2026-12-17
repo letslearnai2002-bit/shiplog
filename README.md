@@ -34,3 +34,9 @@ Entry kinds: `added`, `changed`, `fixed`, `removed`, `security`.
 
 - `/`: all projects
 - `/p/{slug}`: a project's changelog
+
+## MCP server
+
+`shiplog/mcp_server.py` lets a coding agent list projects, read a changelog and add entries.
+Install it with `pip install -e ".[dev,mcp]"`; Claude Code, Codex and Cursor start it from
+`.mcp.json`, `.codex/config.toml` and `.cursor/mcp.json` (Windows: use `.venv\Scripts\python`).
