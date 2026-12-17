@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Kind = Literal["added", "changed", "fixed", "removed", "security"]
 
@@ -18,6 +18,13 @@ class Project(ProjectIn):
 class ReleaseIn(BaseModel):
     version: str = Field(pattern=r"^\d+\.\d+\.\d+$", examples=["1.4.0"])
     released_on: date
+
+    @field_validator("released_on")
+    @classmethod
+    def not_in_future(cls, value: date) -> date:
+        if value > date.today():
+            raise ValueError("released_on cannot be in the future")
+        return value
 
 
 class EntryIn(BaseModel):
