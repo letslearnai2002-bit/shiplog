@@ -4,7 +4,9 @@
 {% if projects %}
 <ul>
   {% for p in projects %}
-  <li><a href="/p/{{ p.slug }}">{{ p.name }}</a> <span class="muted">{{ p.slug }}</span></li>
+  {% set n = counts.get(p.slug, 0) %}
+  <li><a href="/p/{{ p.slug }}">{{ p.name }}</a>
+    <span class="muted">{{ n }} release{{ "" if n == 1 else "s" }}</span></li>
   {% endfor %}
 </ul>
 {% else %}

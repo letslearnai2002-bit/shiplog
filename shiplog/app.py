@@ -72,7 +72,8 @@ def get_changelog_markdown(slug: str, conn: sqlite3.Connection = Conn) -> PlainT
 
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request, conn: sqlite3.Connection = Conn):
-    return templates.TemplateResponse(request, "index.html", {"projects": repo.list_projects(conn)})
+    context = {"projects": repo.list_projects(conn), "counts": repo.release_counts(conn)}
+    return templates.TemplateResponse(request, "index.html", context)
 
 
 @app.get("/p/{slug}", response_class=HTMLResponse)

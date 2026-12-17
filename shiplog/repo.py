@@ -27,6 +27,14 @@ def list_projects(conn: sqlite3.Connection) -> list[Project]:
     return [Project(**dict(r)) for r in rows]
 
 
+def release_counts(conn: sqlite3.Connection) -> dict[str, int]:
+    rows = conn.execute(
+        "SELECT p.slug, COUNT(r.id) AS n FROM projects p "
+        "LEFT JOIN releases r ON r.project_id = p.id GROUP BY p.id"
+    ).fetchall()
+    return {r["slug"]: r["n"] for r in rows}
+
+
 def get_project(conn: sqlite3.Connection, slug: str) -> Project:
     row = conn.execute("SELECT id, slug, name FROM projects WHERE slug = ?", (slug,)).fetchone()
     if row is None:
