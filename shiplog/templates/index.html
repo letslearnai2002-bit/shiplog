@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Projects</h1>
+{% if projects %}
+<ul>
+  {% for p in projects %}
+  <li><a href="/p/{{ p.slug }}">{{ p.name }}</a> <span class="muted">{{ p.slug }}</span></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">No projects yet. Run <code>python -m shiplog seed</code>.</p>
+{% endif %}
+{% endblock %}

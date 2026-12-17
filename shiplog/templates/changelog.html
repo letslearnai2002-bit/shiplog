@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ log.project.name }} changelog{% endblock %}
+{% block main %}
+<h1>{{ log.project.name }}</h1>
+{% for r in log.releases %}
+<section class="release">
+  <h2>{{ r.version }} <span class="muted">{{ r.released_on }}</span></h2>
+  <ul>
+    {% for e in r.entries %}
+    <li><span class="kind">{{ e.kind }}</span>{{ e.text }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<p class="muted">No releases yet.</p>
+{% endfor %}
+{% endblock %}
